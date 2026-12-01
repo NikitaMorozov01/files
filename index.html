@@ -1129,6 +1129,50 @@ figure.gallery__slide { position: relative; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- ИСТОРИЯ КОРПУСОВ ---------- */
+.gh-trigger {display:flex;align-items:center;gap:9px;width:100%;margin-top:16px;padding:12px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font:500 .9rem var(--sans);text-align:left;cursor:pointer;}
+.gh-trigger:hover {color:var(--accent-2);}
+.gh-trigger svg {width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.gh-trigger svg:last-child {margin-left:auto;width:15px;}
+.gh-dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(720px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--surface);color:var(--text);font-family:var(--sans);box-shadow:0 24px 80px var(--shadow);overscroll-behavior:contain;}
+.gh-dialog::backdrop {background:rgba(0,0,0,.68);backdrop-filter:blur(4px);}
+.gh-inner {padding:clamp(20px,5vw,40px);}
+.gh-top {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;}
+.gh-eyebrow {color:var(--accent);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
+.gh-close {display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;color:var(--text);font-size:25px;line-height:1;cursor:pointer;}
+.gh-close:hover {border-color:var(--accent);color:var(--accent);}
+.gh-title {font:600 clamp(1.7rem,5vw,2.7rem)/1.15 var(--serif);margin:0 0 8px;}
+.gh-address {color:var(--muted);font-size:.88rem;}
+.gh-lead {margin:20px 0;color:var(--text-2);line-height:1.65;}
+.gh-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 22px;}
+.gh-metric {padding:15px 12px 15px 0;min-width:0;}
+.gh-metric + .gh-metric {padding-left:16px;border-left:1px solid var(--line);}
+.gh-metric small {display:block;color:var(--muted);font-size:.75rem;}
+.gh-metric strong {display:block;color:var(--accent);font:600 clamp(1.05rem,3vw,1.55rem)/1.35 var(--serif);margin-top:4px;overflow-wrap:anywhere;}
+.gh-tabs {display:flex;gap:8px;margin-bottom:18px;}
+.gh-tab {flex:1;padding:10px 8px;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;color:var(--text-2);font:500 .88rem var(--sans);cursor:pointer;}
+.gh-tab[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+.gh-panel {min-height:180px;}
+.gh-timeline {list-style:none;padding:0;margin:0;}
+.gh-timeline li {display:grid;grid-template-columns:minmax(82px,110px) 1fr;gap:14px;}
+.gh-timeline time {color:var(--accent);font-weight:600;font-size:.88rem;padding-top:1px;}
+.gh-event {border-left:1px solid var(--line-strong);padding:0 0 19px 16px;position:relative;color:var(--text-2);font-size:.94rem;line-height:1.6;}
+.gh-event::before {content:'';position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--accent);border-radius:50%;}
+.gh-timeline li:last-child .gh-event {padding-bottom:0;}
+.gh-facts {list-style:none;margin:0;padding:0;}
+.gh-facts li {padding:12px 0;border-bottom:1px solid var(--line);}
+.gh-facts li:first-child {padding-top:0;}
+.gh-facts li:last-child {border-bottom:0;}
+.gh-facts h3 {font:600 1.12rem/1.35 var(--serif);margin:0 0 4px;}
+.gh-facts p {font-size:.91rem;line-height:1.6;color:var(--text-2);}
+.gh-note {font-size:.78rem;color:var(--muted);margin:18px 0 0;line-height:1.55;}
+.gh-sources {margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);}
+.gh-sources a {display:block;width:fit-content;color:var(--accent);text-decoration:underline;text-underline-offset:3px;margin-top:6px;}
+.gh-dialog [hidden] {display:none!important;}
+@media(max-width:420px) {.gh-dialog {width:calc(100% - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);} .gh-timeline li {grid-template-columns:82px 1fr;gap:8px;} .gh-event {padding-left:12px;}}
+
+.gh-trigger span {min-width:0;line-height:1.45;}
 </style>
 </head>
 <body>
@@ -2982,6 +3026,73 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 // ============ ИНИЦИАЛИЗАЦИЯ ============
 updateSignature();
 loadReviews();
+</script>
+
+<!-- ============ ИСТОРИЯ КОРПУСОВ ============ -->
+<script>
+(() => {
+  'use strict';
+  const history = {
+    'Главный корпус на Большой Морской': {
+      title:'От гвардии к университету', address:'Большая Морская улица, 67', era:'XIX век', year:'1847', detailLabel:'Архитектор', detail:'И. Д. Черник',
+      lead:'До появления учебных аудиторий это здание служило офицерским корпусом императорской Конной гвардии. В XX веке оно стало главным домом будущего ГУАП.',
+      timeline:[['1765','На участке будущего корпуса открывается бесплатный театр под открытым небом.'],['1844–1849','По проекту Ивана Черника строится офицерский корпус; в краткой исторической справке ГУАП указан 1847 год.'],['1900','В здании работает окружной военный суд.'],['1960','Здание передают ЛИАП — предшественнику ГУАП.']],
+      facts:[['Театр до университета','На месте нынешнего корпуса когда-то показывали бесплатные спектакли. Среди зрителей бывали и члены императорской семьи.'],['Связь с Пушкиным','С 1844 года полком руководил Пётр Ланской, супруг Натальи Гончаровой после смерти поэта. Двое сыновей Пушкина позднее служили в том же полку.'],['Фасад как исторический документ','Декор над парадным входом напоминает о первоначальном назначении здания.'],['Почти 28 тысяч квадратных метров','По сведениям университета, площадь объекта составляет 27 890,4 м².']],
+      sources:[['ГУАП · История здания и исторические иллюстрации','https://guap.ru/m/history/bm'],['ГУАП · Сведения об объектах','https://guap.ru/sveden/objects']]
+    },
+    'Корпус на Гастелло': {
+      title:'Из дворца в аудитории', address:'Улица Гастелло, 15', era:'XVIII век', year:'1774–1777', detailLabel:'Архитектор', detail:'Ю. М. Фельтен',
+      lead:'Чесменский дворец создавался для Екатерины II как место отдыха по дороге в Царское Село. Спустя полтора века его помещения стали учебными, а в 1941 году здесь началась история ГУАП.',
+      timeline:[['1774–1777','Строительство путевого дворца по проекту Юрия Фельтена.'],['1780','Дворец и соседняя церковь получают Чесменское название.'],['1836','В здании открывается учреждение для ветеранов; к дворцу пристраивают флигели.'],['1941','Здесь размещается Ленинградский авиационный институт.'],['1946','Начинается послевоенное восстановление дворца.']],
+      facts:[['Зелёная лягушка','Старое название местности связывают с лягушачьим болотом. Екатерина II заказала для дворца английский сервиз с этим символом: 952 предмета. Часть коллекции находится в Эрмитаже.'],['Гость из Бразилии','В 1876 году дворец посетил Педру II, император Бразилии.'],['Необычная архитектура','Псевдоготический облик и угловые башни выделяют дворец среди учебных зданий Петербурга.'],['Колыбель университета','Именно с этого адреса началась история будущего ГУАП в январе 1941 года.']],
+      sources:[['ГУАП · История Чесменского дворца и иллюстрации','https://guap.ru/m/history/arch'],['ГУАП · История института','https://new.guap.ru/iibmp/history'],['Wikimedia Commons · Галерея дворца','https://commons.wikimedia.org/wiki/Category:Chesme_Palace']]
+    },
+    'Корпус на Ленсовета': {
+      title:'От техникума к современному вузу', address:'Улица Ленсовета, 14', era:'XX век', year:'1967*', detailLabel:'Площадь объекта', detail:'14 556,5 м²',
+      lead:'История этого адреса связана с техническим образованием Ленинграда. Здесь развивался авиационный техникум, а позже здание стало одним из учебных корпусов ГУАП.',
+      timeline:[['1932–1935','По краеведческим данным, на этом участке строят первый корпус дорожно-автомобильного техникума.'],['1941','Техникум меняет профиль на авиационный.'],['1959–1967','Вместо прежнего деревянного корпуса возводят каменное здание.'],['1991','Техникум преобразуют в колледж авиационного приборостроения и автоматики.']],
+      facts:[['Восемь лет строительства','Согласно краеведческой публикации, новый корпус начали строить в 1959 году, а завершили в 1967-м.'],['Два адреса','Здание расположено на углу улиц Ленсовета и Авиационной; в краеведческом каталоге указаны оба адреса.'],['Масштаб корпуса','Официально площадь объекта составляет 14 556,5 м².']],
+      note:'* Даты строительства и этапы истории техникума приведены по краеведческому каталогу. Официальная страница ГУАП подтверждает адрес и площадь, но не указывает год строительства.',
+      sources:[['ГУАП · Сведения об объектах','https://guap.ru/sveden/objects'],['ПРАВДОМ · Краеведческая справка о здании','https://prawdom.ru/dom.php?hm=Lensoveta+spb_14']]
+    }
+  };
+  if(document.getElementById('gh-dialog')) return;
+  const cards=[...document.querySelectorAll('.campus-card[data-campus]')].filter(c=>history[c.dataset.campus]);
+  if(!cards.length) return;
+  const dialog=document.createElement('dialog');
+  dialog.id='gh-dialog'; dialog.className='gh-dialog'; dialog.setAttribute('aria-labelledby','gh-title');
+  dialog.innerHTML=`<div class="gh-inner"><div class="gh-top"><p class="gh-eyebrow"></p><button class="gh-close" type="button" aria-label="Закрыть окно">×</button></div><h2 class="gh-title" id="gh-title"></h2><p class="gh-address"></p><p class="gh-lead"></p><div class="gh-metrics"><div class="gh-metric"><small>Год постройки</small><strong class="gh-year"></strong></div><div class="gh-metric"><small class="gh-detail-label"></small><strong class="gh-detail"></strong></div></div><div class="gh-tabs" role="group" aria-label="Раздел исторической справки"><button type="button" class="gh-tab" data-gh-tab="timeline" aria-pressed="true" aria-controls="gh-timeline">Хронология</button><button type="button" class="gh-tab" data-gh-tab="facts" aria-pressed="false" aria-controls="gh-facts">Интересные факты</button></div><div class="gh-panel" id="gh-timeline"></div><div class="gh-panel" id="gh-facts" hidden></div><p class="gh-note" hidden></p><div class="gh-sources"><strong>Источники и материалы</strong><div class="gh-links"></div></div></div>`;
+  document.body.append(dialog);
+  const $=s=>dialog.querySelector(s);
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const setTab=tab=>{dialog.querySelectorAll('[data-gh-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ghTab===tab)));$('#gh-timeline').hidden=tab!=='timeline';$('#gh-facts').hidden=tab!=='facts';};
+  let previousOverflow='', opener=null;
+  function open(data,button){
+    opener=button;
+    for(const [selector,value] of Object.entries({'.gh-eyebrow':'История корпуса / '+data.era,'.gh-title':data.title,'.gh-address':data.address,'.gh-lead':data.lead,'.gh-year':data.year,'.gh-detail-label':data.detailLabel,'.gh-detail':data.detail,'.gh-note':data.note||''})) $(selector).textContent=value;
+    $('.gh-note').hidden=!data.note;
+    const timeline=el('ol','gh-timeline');
+    data.timeline.forEach(([date,description])=>{const li=el('li');li.append(el('time','',date),el('div','gh-event',description));timeline.append(li);});
+    $('#gh-timeline').replaceChildren(timeline);
+    const facts=el('ul','gh-facts');
+    data.facts.forEach(([title,description])=>{const li=el('li');li.append(el('h3','',title),el('p','',description));facts.append(li);});
+    $('#gh-facts').replaceChildren(facts);
+    $('.gh-links').replaceChildren(...data.sources.map(([label,url])=>{const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}));
+    setTab('timeline');
+    previousOverflow=document.body.style.overflow;
+    dialog.showModal();document.body.style.overflow='hidden';dialog.scrollTop=0;$('.gh-close').focus({preventScroll:true});
+  }
+  dialog.querySelectorAll('[data-gh-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.ghTab)));
+  $('.gh-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;opener?.focus({preventScroll:true});});
+  cards.forEach(card=>{
+    const description=card.querySelector('.campus-card__desc');if(!description||card.querySelector('.gh-trigger'))return;
+    const button=el('button','gh-trigger');button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',dialog.id);
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2zM12 7v14"/></svg><span>История и интересные факты</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    button.addEventListener('click',()=>{card.style.transform='';open(history[card.dataset.campus],button);});description.after(button);
+  });
+})();
 </script>
 
 </body>
